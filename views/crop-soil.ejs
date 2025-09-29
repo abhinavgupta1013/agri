@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/stylesiv.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        /* Sidebar styles for soil health page */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 240px;
+            height: 100vh;
+            background: var(--bg-gradient);
+            color: var(--text);
+            display: flex;
+            flex-direction: column;
+            z-index: 100;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        
+        .sidebar-header {
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            font-size: 1.2rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .sidebar-nav {
+            flex: 1;
+            padding: 20px 0;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 20px;
+            color: var(--text);
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+        
+        .nav-item:hover, .nav-item.active {
+            background: rgba(255,255,255,0.1);
+        }
+        
+        .nav-item i {
+            width: 20px;
+            text-align: center;
+        }
+        
+        .sidebar-footer {
+            padding: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        /* Layout adjustments */
+        .container { margin-left: 240px; width: calc(100% - 240px); }
+        @media (max-width: 768px) {
+            .sidebar { transform: translateX(-100%); }
+            .container { margin-left: 0; width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <i class="fas fa-seedling"></i>
+            <span>AgriSphere</span>
+        </div>
+        <nav class="sidebar-nav">
+            <a class="nav-item" href="/dashboard-weather"><i class="fa-solid fa-cloud-sun"></i><span>Weather</span></a>
+            <a class="nav-item" href="/market-prices"><i class="fa-solid fa-chart-line"></i><span>Market Prices</span></a>
+            <a class="nav-item" href="/crop-advisory"><i class="fa-solid fa-seedling"></i><span>Crop Advisory</span></a>
+            <a class="nav-item active" href="/crop-soil"><i class="fa-solid fa-microchip"></i><span>Soil Health</span></a>
+            <a class="nav-item" href="#"><i class="fa-solid fa-robot"></i><span>Ai Advisory</span></a>
+        </nav>
+        <div class="sidebar-footer">
+            <button id="sidebarThemeToggle" class="btn btn-ghost"><i class="fa-solid fa-moon"></i><span>Theme</span></button>
+        </div>
+    </aside>
+    
+    <header class="sh-header">
+        <div class="container topbar">
+            <div class="brand">
+                <i class="fas fa-seedling"></i>
+                <span>AgriSphere</span>
+            </div>
+            <nav class="nav">
+                <a href="/crop-soil" class="active">Soil Health</a>
+                <a href="/crop-advisory">Crop Advisory</a>
+                <a href="/dashboard-weather">Weather</a>
+                <a href="#" class="nav-cta">Get Started</a>
+            </nav>
+            <div class="actions">
+                <div class="search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input id="search" type="text" placeholder="Search field or parameter...">
+                </div>
+                <button id="themeToggle" class="btn btn-ghost" aria-label="Toggle theme"><i class="fa-solid fa-moon"></i></button>
+            </div>
+        </div>
+        <div class="container hero">
+            <div class="hero-text">
+                <h1>Soil Health Dashboard</h1>
+                <p>Analyze pH, organic carbon, and macro-nutrients to drive precise fertilization.</p>
+                <div class="controls">
+                    <select id="fieldSelect" class="select"></select>
+                    <select id="depthSelect" class="select">
+                        <option value="0-15cm">0–15 cm</option>
+                        <option value="15-30cm">15–30 cm</option>
+                        <option value="30-60cm">30–60 cm</option>
+                    </select>
+                    <button id="downloadCsv" class="btn btn-primary"><i class="fa-solid fa-file-csv"></i> Export CSV</button>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="gauges">
+                    <div class="gauge ph">
+                        <div class="gauge-arc" id="phArc" style="--angle: 210deg"></div>
+                        <div class="gauge-label">pH</div>
+                        <div class="gauge-value" id="phValue">6.8</div>
+                    </div>
+                    <div class="gauge oc">
+                        <div class="gauge-arc" id="ocArc" style="--angle: 120deg"></div>
+                        <div class="gauge-label">Organic C</div>
+                        <div class="gauge-value" id="ocValue">0.9%</div>
+                    </div>
+                    <div class="gauge ec">
+                        <div class="gauge-arc" id="ecArc" style="--angle: 60deg"></div>
+                        <div class="gauge-label">EC</div>
+                        <div class="gauge-value" id="ecValue">0.8 dS/m</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container main">
+        <section class="grid">
+            <div class="card wide">
+                <div class="card-header"><h3>Nutrient Levels</h3><div class="legend"><span class="pill good">Good</span><span class="pill medium">Medium</span><span class="pill low">Low</span></div></div>
+                <div class="nutrients" id="nutrients">
+                    <!-- bars injected by JS -->
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header"><h3>Recommendations</h3></div>
+                <ul class="recs" id="recs">
+                    <!-- recs injected by JS -->
+                </ul>
+            </div>
+
+            <div class="card">
+                <div class="card-header"><h3>Soil Texture</h3></div>
+                <div class="texture" id="texture">
+                    <div class="triangle">
+                        <div class="dot" id="textureDot" style="--x: 52%; --y: 42%;"></div>
+                    </div>
+                    <div class="labels">
+                        <span>Sand</span><span>Clay</span><span>Silt</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header"><h3>Micronutrients</h3></div>
+                <ul class="micro" id="micro">
+                    <!-- micro items injected by JS -->
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <span>&copy; 2025 AgriSphere</span>
+            <nav>
+                <a href="#">Privacy</a>
+                <a href="#">Terms</a>
+                <a href="#">Support</a>
+            </nav>
+        </div>
+    </footer>
+
+    <script src="/scriptiv.js"></script>
+</body>
+</html>

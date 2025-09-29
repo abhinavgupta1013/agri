@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/stylesii.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        /* Sidebar styles for market prices page */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 240px;
+            height: 100vh;
+            background: var(--bg-gradient);
+            color: var(--text-light);
+            display: flex;
+            flex-direction: column;
+            z-index: 100;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        
+        .sidebar-header {
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            font-size: 1.2rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .sidebar-nav {
+            flex: 1;
+            padding: 20px 0;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 20px;
+            color: var(--text-light);
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+        
+        .nav-item:hover, .nav-item.active {
+            background: rgba(255,255,255,0.1);
+        }
+        
+        .nav-item i {
+            width: 20px;
+            text-align: center;
+        }
+        
+        .sidebar-footer {
+            padding: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        /* Layout adjustments */
+        .mp-container { margin-left: 240px; }
+        .mp-header { margin-left: 240px; width: calc(100% - 240px); }
+        @media (max-width: 768px) {
+            .sidebar { transform: translateX(-100%); }
+            .mp-container, .mp-header { margin-left: 0; width: 100%; }
+        }
+    </style>
+</head>
+<body class="theme-light">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <i class="fas fa-seedling"></i>
+            <span>AgriSphere</span>
+        </div>
+        <nav class="sidebar-nav">
+            <a class="nav-item" href="/dashboard-weather"><i class="fa-solid fa-cloud-sun"></i><span>Weather</span></a>
+            <a class="nav-item active" href="/market-prices"><i class="fa-solid fa-chart-line"></i><span>Market Prices</span></a>
+            <a class="nav-item" href="/crop-advisory"><i class="fa-solid fa-seedling"></i><span>Crop Advisory</span></a>
+            <a class="nav-item" href="/crop-soil"><i class="fa-solid fa-microchip"></i><span>Soil Health</span></a>
+            <a class="nav-item" href="#"><i class="fa-solid fa-robot"></i><span>Ai Advisory</span></a>
+        </nav>
+        <div class="sidebar-footer">
+            <button id="sidebarThemeToggle" class="btn btn-ghost"><i class="fa-solid fa-moon"></i><span>Theme</span></button>
+        </div>
+    </aside>
+    
+    <header class="mp-header">
+        <div class="mp-container mp-topbar">
+            <div class="brand">
+                <i class="fas fa-seedling"></i>
+                <span>AgriSphere</span>
+            </div>
+            <nav class="nav">
+                <a href="/market-prices" class="active">Market Prices</a>
+                <a href="#">Commodities</a>
+                <a href="#">News</a>
+                <a href="#">Exports</a>
+            </nav>
+            <div class="actions">
+                <div class="search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input id="search" type="text" placeholder="Search crop or market...">
+                </div>
+                <button id="themeToggle" class="btn btn-ghost" aria-label="Toggle theme"><i class="fa-solid fa-moon"></i></button>
+            </div>
+        </div>
+        <div class="mp-container hero">
+            <div class="hero-text">
+                <h1>Live Market Prices</h1>
+                <p>Track real-time commodity prices across major markets and plan smarter sales.</p>
+                <div class="hero-controls">
+                    <select id="regionSelect" class="select">
+                        <option value="IN">India</option>
+                        <option value="US">United States</option>
+                        <option value="EU">European Union</option>
+                    </select>
+                    <select id="marketSelect" class="select">
+                        <option>All Markets</option>
+                        <option>APMC</option>
+                        <option>Spot</option>
+                        <option>Futures</option>
+                    </select>
+                    <button class="btn btn-primary" id="exportCsv"><i class="fa-solid fa-file-export"></i> Export CSV</button>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="price-glance">
+                    <div class="glance-item up">
+                        <span class="label">Wheat</span>
+                        <span class="value">₹2,145</span>
+                        <span class="delta">+1.2%</span>
+                    </div>
+                    <div class="glance-item down">
+                        <span class="label">Maize</span>
+                        <span class="value">₹1,830</span>
+                        <span class="delta">-0.6%</span>
+                    </div>
+                    <div class="glance-item up">
+                        <span class="label">Cotton</span>
+                        <span class="value">₹6,450</span>
+                        <span class="delta">+0.9%</span>
+                    </div>
+                    <div class="glance-item flat">
+                        <span class="label">Soybean</span>
+                        <span class="value">₹4,120</span>
+                        <span class="delta">0.0%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="mp-container mp-main">
+        <section class="filters">
+            <div class="group">
+                <label>Commodity</label>
+                <div class="chips" id="commodityChips">
+                    <!-- chips injected by JS -->
+                </div>
+            </div>
+            <div class="group">
+                <label>Sort by</label>
+                <select id="sortSelect" class="select">
+                    <option value="name">Name</option>
+                    <option value="price">Price</option>
+                    <option value="change">Change</option>
+                </select>
+            </div>
+            <div class="group">
+                <label>Timeframe</label>
+                <div class="segmented" id="timeframe">
+                    <button data-range="1D" class="active">1D</button>
+                    <button data-range="1W">1W</button>
+                    <button data-range="1M">1M</button>
+                    <button data-range="1Y">1Y</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="grid">
+            <div class="card wide">
+                <div class="card-header">
+                    <h3>Top Movers</h3>
+                    <div class="legend">
+                        <span class="pill up">Gainers</span>
+                        <span class="pill down">Losers</span>
+                    </div>
+                </div>
+                <div id="topMovers" class="movers">
+                    <!-- items injected by JS -->
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3>Market Snapshot</h3>
+                </div>
+                <ul class="snapshot" id="snapshot">
+                    <!-- list injected by JS -->
+                </ul>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3>Price Chart</h3>
+                    <div class="meta">Placeholder</div>
+                </div>
+                <div class="chart" id="chartPlaceholder">
+                    <div class="spark"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="mp-footer">
+        <div class="mp-container footer-inner">
+            <span>&copy; 2025 AgriSphere</span>
+            <nav>
+                <a href="#">Privacy</a>
+                <a href="#">Terms</a>
+                <a href="#">Support</a>
+            </nav>
+        </div>
+    </footer>
+
+    <script src="/scriptii.js"></script>
+</body>
+</html>

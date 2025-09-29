@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/stylesi.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="theme-light">
+    <!-- Top Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-seedling"></i>
+                <span>AgriSphere</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="/">Home</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="/dashboard-weather" class="nav-cta">Weather Dashboard</a></li>
+                <li><a href="/login" class="nav-cta">Get Started</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <i class="fas fa-seedling"></i>
+            <span>AgriSphere</span>
+        </div>
+        <nav class="sidebar-nav">
+            <a class="nav-item active" href="#"><i class="fa-solid fa-cloud-sun"></i><span>Weather</span></a>
+            <a class="nav-item" href="/market-prices"><i class="fa-solid fa-chart-line"></i><span>Market Prices</span></a>
+            <a class="nav-item" href="/crop-advisory"><i class="fa-solid fa-seedling"></i><span>Crop Advisory</span></a>
+            <a class="nav-item" href="/crop-soil"><i class="fa-solid fa-microchip"></i><span>Soil Health</span></a>
+            <a class="nav-item" href="/ai-advisory"><i class="fa-solid fa-robot"></i><span>Ai Advisory</span></a>
+        </nav>
+        <div class="sidebar-footer">
+            <button id="themeToggle" class="btn btn-ghost"><i class="fa-solid fa-moon"></i><span>Theme</span></button>
+        </div>
+    </aside>
+
+    <main class="main">
+        <header class="topbar">
+            <div class="search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input id="searchInput" type="text" placeholder="Search location, field, or sensor...">
+            </div>
+            <div class="topbar-actions">
+                <button class="icon-btn" aria-label="Notifications"><i class="fa-regular fa-bell"></i></button>
+                <button class="icon-btn" aria-label="Help"><i class="fa-regular fa-circle-question"></i></button>
+                <div class="user-chip">
+                    <img src="https://i.pravatar.cc/40?img=12" alt="User">
+                    <span><%= user ? user.name : 'Guest' %></span>
+                </div>
+            </div>
+        </header>
+
+        <section class="dashboard-grid">
+            <div class="card weather-now">
+                <div class="card-header">
+                    <h3>Current Weather</h3>
+                    <span class="meta" id="nowLocation"><%= location || 'Nashik, IN' %></span>
+                </div>
+                <div class="weather-now-body" id="weather-data" data-apikey="<%= openWeatherApiKey %>">
+                    <div class="temp-block">
+                        <div class="temp" id="nowTemp"><%= currentWeather?.temp || '27°' %></div>
+                        <div class="feels">Feels like <span id="nowFeels"><%= currentWeather?.feelsLike || '29°' %></span></div>
+                        <div class="condition" id="nowCondition"><%= currentWeather?.condition || 'Partly Cloudy' %></div>
+                        <div class="minmax">
+                            <span>H <span id="nowHigh"><%= currentWeather?.high || '31°' %></span></span>
+                            <span>L <span id="nowLow"><%= currentWeather?.low || '22°' %></span></span>
+                        </div>
+                    </div>
+                    <div class="icon-block">
+                        <i class="fa-solid fa-cloud-sun fa-4x"></i>
+                        <div class="details">
+                            <div><i class="fa-solid fa-droplet"></i> Humidity <span id="nowHumidity"><%= currentWeather?.humidity || '62%' %></span></div>
+                            <div><i class="fa-solid fa-wind"></i> Wind <span id="nowWind"><%= currentWeather?.wind || '14 km/h' %></span></div>
+                            <div><i class="fa-regular fa-compass"></i> Pressure <span id="nowPressure"><%= currentWeather?.pressure || '1013 hPa' %></span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card forecast">
+                <div class="card-header">
+                    <h3>Hourly Forecast</h3>
+                    <div class="meta">Next 24 hours</div>
+                </div>
+                <div class="forecast-strip" id="hourlyForecast">
+                    <!-- Hour cards injected by script -->
+                </div>
+            </div>
+
+            <div class="card air-quality">
+                <div class="card-header">
+                    <h3>Air Quality</h3>
+                    <div class="meta" id="aqiLabel"><%= airQuality?.label || 'Good' %></div>
+                </div>
+                <div class="aqi-body">
+                    <div class="aqi-gauge">
+                        <div class="aqi-needle" id="aqiNeedle" style="--angle: <%= airQuality?.angle || '20deg' %>;"></div>
+                        <div class="aqi-score" id="aqiScore"><%= airQuality?.score || '42' %></div>
+                    </div>
+                    <ul class="aqi-breakdown">
+                        <li>PM2.5 <span id="pm25"><%= airQuality?.pm25 || '8' %></span></li>
+                        <li>PM10 <span id="pm10"><%= airQuality?.pm10 || '16' %></span></li>
+                        <li>NO₂ <span id="no2"><%= airQuality?.no2 || '14' %></span></li>
+                        <li>O₃ <span id="o3"><%= airQuality?.o3 || '22' %></span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card precipitation">
+                <div class="card-header">
+                    <h3>Precipitation</h3>
+                    <div class="meta">Next 12 hours</div>
+                </div>
+                <div class="bars" id="precipBars">
+                    <!-- Bars injected by script -->
+                </div>
+            </div>
+
+            <div class="card soil">
+                <div class="card-header">
+                    <h3>Soil & UV</h3>
+                    <div class="meta">Real-time sensors</div>
+                </div>
+                <div class="metrics">
+                    <div class="metric"><span class="label">Soil Moisture</span><span class="value" id="soilMoist"><%= soil?.moisture || '24%' %></span></div>
+                    <div class="metric"><span class="label">Soil Temp</span><span class="value" id="soilTemp"><%= soil?.temp || '21°C' %></span></div>
+                    <div class="metric"><span class="label">UV Index</span><span class="value" id="uvIndex"><%= soil?.uvIndex || '5' %></span></div>
+                </div>
+            </div>
+
+            <div class="card map">
+                <div class="card-header">
+                    <h3>Radar Map</h3>
+                    <div class="meta">Your Location</div>
+                </div>
+                <div class="map-embed" id="mapEmbed">
+                    <div class="loading-placeholder">Loading map...</div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer-min">
+            <span>&copy; 2025 AgriSphere</span>
+            <span class="sep">•</span>
+            <a href="#">Privacy</a>
+            <span class="sep">•</span>
+            <a href="#">Terms</a>
+        </footer>
+    </main>
+
+    <!-- At the end of the file, before the closing </body> tag -->
+    <script src="/scripti.js"></script>
+    <script src="/weather-now.js"></script>
+    <!-- OpenWeatherMap script removed as we're using Google Maps now -->
+</body>
+</html>

@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-seedling"></i>
+                <span>AgriSphere</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="/dashboard-weather" class="nav-cta">Weather Dashboard</a></li>
+                <li><a href="/login" class="nav-cta">Get Started</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    Revolutionizing Agriculture with 
+                    <span class="highlight">Smart Technology</span>
+                </h1>
+                <p class="hero-description">
+                    Join the future of farming with AgriSphere's innovative platform that combines IoT sensors, 
+                    AI analytics, and precision agriculture to maximize your crop yields and minimize environmental impact.
+                </p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary btn-hero">Start Free Trial</button>
+                    <button class="btn btn-secondary btn-hero">
+                        <i class="fas fa-play"></i>
+                        Watch Demo
+                    </button>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-number">10,000+</span>
+                        <span class="stat-label">Active Farmers</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">50%</span>
+                        <span class="stat-label">Yield Increase</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">30%</span>
+                        <span class="stat-label">Water Savings</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="hero-image-container">
+                    <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Smart Agriculture Technology" loading="lazy" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwMCIgaGVpZ2h0PSI1MDAiIHZpZXdCb3g9IjAgMCAxMDAwIDUwMCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjEwMDAiIGhlaWdodD0iNDAwIiBmaWxsPSIjRjhGOUZBIi8+CjxwYXRoIGQ9Ik00MDAgMjAwSDYwMFYzMDBINDAwVjIwMFoiIGZpbGw9IiM0QTdDNTkiLz4KPHN2ZyB4PSI0MDAiIHk9IjIwMCIgd2lkdGg9IjIwMCIgaGVpZ2h0PSIxMDAiPgo8Y2lyY2xlIGN4PSI1MDAiIGN5PSIyNTAiIHI9IjQwIiBmaWxsPSIjMkQ1QTI3Ii8+Cjx0ZXh0IHg9IjUwMCIgeT0iMjU1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSJ3aGl0ZSIgZm9udC1zaXplPSIxNCI+4p2M8L3RleHQ+Cjwvc3ZnPgo8L3N2Zz4K'">
+                    <div class="floating-card card-1">
+                        <i class="fas fa-thermometer-half"></i>
+                        <span>Soil Temperature: 24°C</span>
+                    </div>
+                    <div class="floating-card card-2">
+                        <i class="fas fa-tint"></i>
+                        <span>Humidity: 65%</span>
+                    </div>
+                    <div class="floating-card card-3">
+                        <i class="fas fa-sun"></i>
+                        <span>Light Level: Optimal</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <div class="section-header">
+                <h2>Powerful Features for Modern Farming</h2>
+                <p>Discover how AgriSphere's comprehensive suite of tools can transform your agricultural operations</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-microchip"></i>
+                    </div>
+                    <h3>IoT Sensors</h3>
+                    <p>Real-time monitoring of soil conditions, weather patterns, and crop health with advanced sensor technology.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>AI Analytics</h3>
+                    <p>Machine learning algorithms analyze data to provide predictive insights and optimize farming decisions.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Mobile App</h3>
+                    <p>Access your farm data anywhere with our intuitive mobile application designed for farmers on the go.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Analytics Dashboard</h3>
+                    <p>Comprehensive reporting and visualization tools to track performance and identify improvement opportunities.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3>Automation</h3>
+                    <p>Automate irrigation, fertilization, and other farming processes based on real-time data and AI recommendations.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>Sustainability</h3>
+                    <p>Reduce environmental impact while increasing productivity through precision agriculture techniques.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>About AgriSphere</h2>
+                    <p>
+                        AgriSphere was founded with a simple mission: to revolutionize agriculture through technology. 
+                        We believe that by combining cutting-edge IoT sensors, artificial intelligence, and precision 
+                        agriculture techniques, we can help farmers worldwide increase their yields while reducing 
+                        environmental impact.
+                    </p>
+                    <p>
+                        Our platform has already helped over 10,000 farmers across 50 countries optimize their 
+                        farming operations, resulting in an average 50% increase in crop yields and 30% reduction 
+                        in water usage.
+                    </p>
+                    <div class="about-features">
+                        <div class="about-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Proven Results</span>
+                        </div>
+                        <div class="about-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Expert Support</span>
+                        </div>
+                        <div class="about-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>24/7 Monitoring</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1574943320219-553eb213f72d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Modern Farm Technology" loading="lazy" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwMCIgaGVpZ2h0PSI0MDAiIHZpZXdCb3g9IjAgMCAxMDAwIDQwMCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjEwMDAiIGhlaWdodD0iNDAwIiBmaWxsPSIjRjhGOUZBIi8+CjxwYXRoIGQ9Ik0yMDAgMTAwSDgwMFYzMDBIMjAwVjEwMFoiIGZpbGw9IiM0QTdDNTkiLz4KPHN2ZyB4PSIyMDAiIHk9IjEwMCIgd2lkdGg9IjYwMCIgaGVpZ2h0PSIyMDAiPgo8Y2lyY2xlIGN4PSI1MDAiIGN5PSIyMDAiIHI9IjYwIiBmaWxsPSIjMkQ1QTI3Ii8+Cjx0ZXh0IHg9IjUwMCIgeT0iMjA1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSJ3aGl0ZSIgZm9udC1zaXplPSIyMCI+4p2M8L3RleHQ+Cjwvc3ZnPgo8L3N2Zz4K'">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <h2>What Our Farmers Say</h2>
+                <p>Real stories from farmers who have transformed their operations with AgriSphere</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <p>"AgriSphere has revolutionized our farming operations. We've seen a 60% increase in crop yields and reduced water usage by 40%. The AI insights are incredibly accurate."</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-info">
+                            <h4>John Smith</h4>
+                            <span>Organic Farm Owner, California</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <p>"The mobile app is fantastic. I can monitor my entire farm from anywhere. The real-time alerts have saved us from potential crop losses multiple times."</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-info">
+                            <h4>Maria Garcia</h4>
+                            <span>Vineyard Manager, Spain</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <p>"The precision agriculture features have helped us reduce fertilizer costs by 30% while maintaining excellent crop quality. Highly recommended!"</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-info">
+                            <h4>David Chen</h4>
+                            <span>Rice Farmer, Japan</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Ready to Transform Your Farm?</h2>
+                <p>Join thousands of farmers who are already using AgriSphere to optimize their operations and increase their yields.</p>
+                <div class="cta-buttons">
+                    <button class="btn btn-primary btn-cta">Start Your Free Trial</button>
+                    <button class="btn btn-outline btn-cta">Schedule a Demo</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-seedling"></i>
+                        <span>AgriSphere</span>
+                    </div>
+                    <p>Revolutionizing agriculture with smart technology for a sustainable future.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Product</h4>
+                    <ul>
+                        <li><a href="#">Features</a></li>
+                        <li><a href="#">Pricing</a></li>
+                        <li><a href="#">API</a></li>
+                        <li><a href="#">Integrations</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Press</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Status</a></li>
+                        <li><a href="#">Community</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 AgriSphere. All rights reserved.</p>
+                <% if(endpoints) { %>
+                <div class="api-endpoints">
+                    <p>API Endpoints:</p>
+                    <ul>
+                        <li>Users: <%= endpoints.users %></li>
+                        <li>Auth: <%= endpoints.auth %></li>
+                        <li>Crops: <%= endpoints.crops %></li>
+                        <li>Weather: <%= endpoints.weather %></li>
+                        <li>Market: <%= endpoints.market %></li>
+                    </ul>
+                </div>
+                <% } %>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/script.js"></script>
+</body>
+</html>
